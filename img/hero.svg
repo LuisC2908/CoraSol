@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img" aria-label="Ilustración de un corazón con un sol sobre colinas cálidas">
+  <circle cx="200" cy="170" r="150" fill="#FFD9A8"/>
+  <circle cx="200" cy="170" r="108" fill="#FFC47A" opacity=".75"/>
+  <g stroke="#F4A93B" stroke-width="8" stroke-linecap="round">
+    <line x1="200" y1="14" x2="200" y2="38"/>
+    <line x1="90" y1="60" x2="106" y2="78"/>
+    <line x1="310" y1="60" x2="294" y2="78"/>
+    <line x1="40" y1="170" x2="64" y2="170"/>
+    <line x1="336" y1="170" x2="360" y2="170"/>
+  </g>
+  <path d="M200 260C128 208 112 170 112 142 112 118 130 100 154 100 174 100 192 111 200 128 208 111 226 100 246 100 270 100 288 118 288 142 288 170 272 208 200 260Z" fill="#C2411F"/>
+  <circle cx="200" cy="146" r="22" fill="#F4A93B"/>
+  <g stroke="#FFD27A" stroke-width="6" stroke-linecap="round">
+    <line x1="200" y1="110" x2="200" y2="118"/>
+    <line x1="200" y1="174" x2="200" y2="182"/>
+    <line x1="164" y1="146" x2="172" y2="146"/>
+    <line x1="228" y1="146" x2="236" y2="146"/>
+  </g>
+  <path d="M0 300C70 262 130 262 200 290 270 318 330 308 400 270V360H0Z" fill="#D9622B"/>
+  <path d="M0 330C80 300 150 306 220 326 290 346 350 336 400 316V360H0Z" fill="#B5483A"/>
+  <circle cx="86" cy="296" r="9" fill="#FFF7EC"/><rect x="82" y="304" width="8" height="18" rx="4" fill="#FFF7EC"/>
+  <circle cx="318" cy="292" r="9" fill="#FFF7EC"/><rect x="314" y="300" width="8" height="18" rx="4" fill="#FFF7EC"/>
+</svg>

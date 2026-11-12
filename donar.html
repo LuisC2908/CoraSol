@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donar · CoraSol</title>
+  <meta name="description" content="Coordiná una donación de insumos o dinero y conocé el impacto estimado de tu aporte.">
+  <meta name="theme-color" content="#c2411f">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body data-page="donar">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+      <button class="nav-toggle js-only" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Abrir menú</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
+      <nav id="menu" class="nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="proyectos.html">Campañas</a></li>
+          <li><a href="voluntariado.html">Voluntariado</a></li>
+          <li><a class="btn btn--sol btn--sm" href="donar.html" aria-current="page">Donar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="wizard-wrap">
+    <div class="container">
+      <div class="wizard__intro page-head">
+        <a class="back-link" href="index.html">Volver al inicio</a>
+        <span class="eyebrow" style="display:block">Donaciones</span>
+        <h1>Hacé tu donación</h1>
+        <p class="lead">Aportá insumos o dinero y mirá en el momento el impacto estimado de tu ayuda.</p>
+        <p class="field__hint"><span class="req" aria-hidden="true">*</span> Campo obligatorio</p>
+      </div>
+
+      <form class="wizard" id="form-donacion" action="gracias.html" method="get">
+        <input type="hidden" name="t" value="donacion">
+        <div class="stepper js-only" style="display:block">
+        <p class="stepper__text" aria-live="polite">Paso 1 de 3</p>
+        <ol class="stepper__bar" aria-hidden="true"><li></li><li></li><li></li></ol>
+      </div>
+
+        <div class="step">
+          <h2 class="step__title">¿Qué querés aportar?</h2>
+          <p class="step__desc">Elegí la campaña y el tipo de aporte.</p>
+          <div class="field">
+            <label for="campana">Campaña <span class="req" aria-hidden="true">*</span></label>
+            <select class="select input" id="campana" name="campana" required data-msg-required="Elegí una campaña para continuar."><option value="">Elegí una campaña</option><option value="alimentos">Una olla para cada barrio</option><option value="abrigo">Abrigo para el invierno</option><option value="mochilas">Mochilas para volver a clases</option><option value="biblioteca">Biblioteca vecinal</option><option value="agua">Agua segura en el barrio</option><option value="higiene">Kits de higiene</option></select>
+          </div>
+          <fieldset class="group field" data-required-group data-msg="Elegí el tipo de aporte.">
+            <legend>Tipo de aporte <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices choices--2">
+              <label class="choice"><input type="radio" name="tipo" value="insumos" checked><span><strong>Insumos</strong><small>Donás elementos que necesitamos</small></span></label>
+              <label class="choice"><input type="radio" name="tipo" value="dinero"><span><strong>Dinero</strong><small>Nosotros compramos los insumos</small></span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" data-solo="insumos">
+            <label for="cantidad">Cantidad (<span id="unidad-label">unidades</span>) <span class="req" aria-hidden="true">*</span></label>
+            <div class="qty">
+              <button type="button" class="btn btn--secondary js-only" data-qty="-1" aria-label="Restar una unidad">−</button>
+              <input class="input" type="number" id="cantidad" name="cantidad" min="1" max="9999" value="1" inputmode="numeric" data-req data-msg-required="Ingresá una cantidad." data-msg-range="Ingresá una cantidad entre 1 y 9.999.">
+              <button type="button" class="btn btn--secondary js-only" data-qty="1" aria-label="Sumar una unidad">+</button>
+            </div>
+          </div>
+
+          <div class="field" data-solo="dinero">
+            <label for="monto">Monto del aporte (pesos) <span class="req" aria-hidden="true">*</span></label>
+            <div class="presets js-only">
+              <button type="button" class="btn btn--secondary btn--sm" data-monto="5000">$5.000</button>
+              <button type="button" class="btn btn--secondary btn--sm" data-monto="10000">$10.000</button>
+              <button type="button" class="btn btn--secondary btn--sm" data-monto="20000">$20.000</button>
+            </div>
+            <input class="input" type="number" id="monto" name="monto" min="1000" max="1000000" step="100" inputmode="numeric" placeholder="Ej.: 10000" data-req data-msg-required="Ingresá el monto que querés aportar." data-msg-range="El monto debe estar entre $1.000 y $1.000.000.">
+          </div>
+
+          <div class="impact-box js-only" style="display:block" aria-live="polite"><p id="impacto-vivo"></p></div>
+        </div>
+
+        <div class="step">
+          <h2 class="step__title">Coordinación</h2>
+          <p class="step__desc">Dejanos tus datos y cómo querés hacer llegar tu aporte.</p>
+          <div class="field">
+            <label for="d-nombre">Nombre y apellido <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" type="text" id="d-nombre" name="nombre" required minlength="3" autocomplete="name" data-msg-required="Ingresá tu nombre y apellido.">
+          </div>
+          <div class="cols-2">
+            <div class="field">
+              <label for="d-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="email" id="d-email" name="email" required autocomplete="email" inputmode="email" data-msg-required="Ingresá tu email.">
+            </div>
+            <div class="field">
+              <label for="d-tel">Teléfono <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="tel" id="d-tel" name="telefono" required pattern="[0-9 +\(\)\-]{8,20}" autocomplete="tel" inputmode="tel" data-msg-required="Ingresá un teléfono de contacto." data-msg-pattern="Usá solo números, por ejemplo 11 5555-1234.">
+            </div>
+          </div>
+
+          <fieldset class="group field" data-solo="insumos" data-required-group data-msg="Elegí cómo querés entregar tu aporte.">
+            <legend>¿Cómo nos hacés llegar los insumos? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices choices--2">
+              <label class="choice"><input type="radio" name="modalidad_ins" value="retiro"><span><strong>Retiro en mi domicilio</strong><small>Pasamos a buscarlos</small></span></label>
+              <label class="choice"><input type="radio" name="modalidad_ins" value="sede" checked><span><strong>Entrega en la sede</strong><small>Av. Solidaridad 1234 · Lun. a vie., 9 a 18 h</small></span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" data-solo="retiro">
+            <label for="direccion">Dirección de retiro <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" type="text" id="direccion" name="direccion" autocomplete="street-address" data-req data-msg-required="Ingresá la dirección donde pasamos a retirar.">
+          </div>
+          <div class="cols-2">
+            <div class="field" data-solo="insumos">
+              <label for="fecha">Fecha preferida <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="date" id="fecha" name="fecha" data-req data-msg-required="Elegí una fecha." data-msg-range="Elegí una fecha desde hoy en adelante.">
+            </div>
+            <div class="field" data-solo="insumos">
+              <label for="franja">Franja horaria <span class="req" aria-hidden="true">*</span></label>
+              <select class="select input" id="franja" name="franja" data-req data-msg-required="Elegí una franja horaria.">
+                <option value="Mañana (9 a 13 h)">Mañana (9 a 13 h)</option>
+                <option value="Tarde (14 a 18 h)">Tarde (14 a 18 h)</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="group field" data-solo="dinero" data-required-group data-msg="Elegí cómo querés pagar.">
+            <legend>Forma de pago <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices choices--2">
+              <label class="choice"><input type="radio" name="modalidad_din" value="transferencia" checked><span><strong>Transferencia bancaria</strong><small>Sin comisiones</small></span></label>
+              <label class="choice"><input type="radio" name="modalidad_din" value="tarjeta"><span><strong>Tarjeta</strong><small>Simulado en este proyecto</small></span></label>
+            </div>
+          </fieldset>
+          <div class="alert alert--info" data-solo="transferencia">
+            <p>Alias: <strong>corasol.ong</strong> · Titular: Asociación CoraSol (datos ficticios). Al confirmar te enviamos el comprobante por email.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <h2 class="step__title">Confirmá tu aporte</h2>
+          <p class="step__desc">Revisá el resumen antes de finalizar.</p>
+          <dl class="summary js-only" id="resumen" style="display:block"></dl>
+          <div class="impact-box js-only" style="display:block;margin-bottom:1.25rem"><p><strong>Impacto estimado</strong></p><p id="impacto-final"></p></div>
+          <div class="field">
+            <label class="chip" style="display:block">
+              <input type="checkbox" id="acepto" name="acepto" value="si" required data-msg-required="Confirmá que los datos son correctos para continuar.">
+              <span style="border-radius:var(--radio-sm);width:100%">Confirmo que los datos son correctos y acepto que CoraSol me contacte para coordinar mi aporte. <span class="req" aria-hidden="true">*</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="wizard__actions">
+          <a class="btn btn--ghost" href="#cancelar">Cancelar</a>
+          <div class="wizard__actions-right">
+            <button type="button" class="btn btn--secondary js-only" data-wiz="back">Atrás</button>
+            <button type="button" class="btn btn--primary js-only" data-wiz="next">Siguiente</button>
+            <button type="submit" class="btn btn--sol" data-wiz="submit">Confirmar donación</button>
+          </div>
+        </div>
+        <p id="estado-envio" class="sr-only" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <div class="modal" id="cancelar" role="dialog" aria-modal="true" aria-labelledby="cancelar-titulo">
+    <a class="modal__backdrop" href="#" tabindex="-1" aria-label="Cerrar ventana"></a>
+    <div class="modal__panel">
+      <h2 id="cancelar-titulo">¿Querés cancelar?</h2>
+      <p>Si salís ahora, vas a perder los datos que cargaste.</p>
+      <div class="modal__actions">
+        <a class="btn btn--primary" href="#">Seguir completando</a>
+        <a class="btn btn--danger" href="index.html">Sí, cancelar</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+          <p>Corazón solidario. Conectamos a quienes quieren ayudar con las personas y los barrios que más lo necesitan.</p>
+        </div>
+        <nav aria-label="Secciones">
+          <h2>Explorá</h2>
+          <ul>
+            <li><a href="proyectos.html">Campañas activas</a></li>
+            <li><a href="voluntariado.html">Ser voluntario/a</a></li>
+            <li><a href="donar.html">Donar</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><a href="mailto:hola@corasol.example">hola@corasol.example</a></li>
+            <li>Lun. a vie., 9 a 18 h</li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__legal">© 2026 CoraSol. Proyecto académico: ONG, datos y cifras ficticios.</p>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

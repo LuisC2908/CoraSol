@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ser voluntario/a · CoraSol</title>
+  <meta name="description" content="Postulate como voluntario/a de CoraSol indicando tu disponibilidad y áreas de interés.">
+  <meta name="theme-color" content="#c2411f">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body data-page="voluntariado">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+      <button class="nav-toggle js-only" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Abrir menú</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
+      <nav id="menu" class="nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="proyectos.html">Campañas</a></li>
+          <li><a href="voluntariado.html" aria-current="page">Voluntariado</a></li>
+          <li><a class="btn btn--sol btn--sm" href="donar.html">Donar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="wizard-wrap">
+    <div class="container">
+      <div class="wizard__intro page-head">
+        <a class="back-link" href="index.html">Volver al inicio</a>
+        <span class="eyebrow" style="display:block">Voluntariado</span>
+        <h1>Sumate como voluntario/a</h1>
+        <p class="lead">Contanos quién sos y cuándo podés colaborar. Te lleva menos de 3 minutos.</p>
+        <p class="field__hint"><span class="req" aria-hidden="true">*</span> Campo obligatorio</p>
+      </div>
+
+      <form class="wizard" id="form-voluntariado" action="gracias.html" method="get">
+        <input type="hidden" name="t" value="voluntario">
+        <div class="stepper js-only" style="display:block">
+        <p class="stepper__text" aria-live="polite">Paso 1 de 4</p>
+        <ol class="stepper__bar" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      </div>
+
+        <div class="step">
+          <h2 class="step__title">Tus datos</h2>
+          <p class="step__desc">Los usamos solo para contactarte.</p>
+          <div class="field">
+            <label for="nombre">Nombre y apellido <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" type="text" id="nombre" name="nombre" required minlength="3" autocomplete="name" data-msg-required="Ingresá tu nombre y apellido.">
+          </div>
+          <div class="cols-2">
+            <div class="field">
+              <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="email" id="email" name="email" required autocomplete="email" inputmode="email" data-msg-required="Ingresá tu email.">
+            </div>
+            <div class="field">
+              <label for="telefono">Teléfono <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="tel" id="telefono" name="telefono" required pattern="[0-9 +\(\)\-]{8,20}" autocomplete="tel" inputmode="tel" data-msg-required="Ingresá un teléfono de contacto." data-msg-pattern="Usá solo números, por ejemplo 11 5555-1234.">
+            </div>
+          </div>
+          <div class="cols-2">
+            <div class="field">
+              <label for="edad">Edad <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="number" id="edad" name="edad" required min="16" max="99" inputmode="numeric" data-msg-required="Ingresá tu edad." data-msg-range="Tenés que tener entre 16 y 99 años.">
+            </div>
+            <div class="field">
+              <label for="localidad">Localidad <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="localidad" name="localidad" required autocomplete="address-level2" data-msg-required="Contanos dónde vivís.">
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <h2 class="step__title">Disponibilidad</h2>
+          <p class="step__desc">Elegí los días y el horario en los que podés colaborar.</p>
+          <fieldset class="group field" data-required-group data-msg="Elegí al menos un día.">
+            <legend>Días disponibles <span class="req" aria-hidden="true">*</span></legend>
+            <div class="chips"><label class="chip"><input type="checkbox" name="dias" value="Lunes"><span>Lunes</span></label><label class="chip"><input type="checkbox" name="dias" value="Martes"><span>Martes</span></label><label class="chip"><input type="checkbox" name="dias" value="Miércoles"><span>Miércoles</span></label><label class="chip"><input type="checkbox" name="dias" value="Jueves"><span>Jueves</span></label><label class="chip"><input type="checkbox" name="dias" value="Viernes"><span>Viernes</span></label><label class="chip"><input type="checkbox" name="dias" value="Sábado"><span>Sábado</span></label><label class="chip"><input type="checkbox" name="dias" value="Domingo"><span>Domingo</span></label></div>
+          </fieldset>
+          <fieldset class="group field" data-required-group data-msg="Elegí una franja horaria.">
+            <legend>Franja horaria preferida <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices choices--2"><label class="choice"><input type="radio" name="franja" value="Mañana" required><span><strong>Mañana</strong><small>8 a 12 h</small></span></label><label class="choice"><input type="radio" name="franja" value="Tarde" required><span><strong>Tarde</strong><small>13 a 18 h</small></span></label><label class="choice"><input type="radio" name="franja" value="Noche" required><span><strong>Noche</strong><small>18 a 21 h</small></span></label><label class="choice"><input type="radio" name="franja" value="Flexible" required><span><strong>Flexible</strong><small>Me adapto a lo que se necesite</small></span></label></div>
+          </fieldset>
+          <div class="field">
+            <label for="horas">Horas por semana</label>
+            <select class="select input" id="horas" name="horas">
+              <option value="2 a 4 h">2 a 4 horas</option>
+              <option value="5 a 8 h">5 a 8 horas</option>
+              <option value="Más de 8 h">Más de 8 horas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="step">
+          <h2 class="step__title">Áreas de interés</h2>
+          <p class="step__desc">¿En qué te gustaría ayudar? Podés elegir varias.</p>
+          <fieldset class="group field" data-required-group data-msg="Elegí al menos un área de interés.">
+            <legend>Áreas <span class="req" aria-hidden="true">*</span></legend>
+            <div class="chips"><label class="chip"><input type="checkbox" name="areas" value="Alimentación"><span>Alimentación</span></label><label class="chip"><input type="checkbox" name="areas" value="Educación"><span>Educación</span></label><label class="chip"><input type="checkbox" name="areas" value="Abrigo"><span>Abrigo</span></label><label class="chip"><input type="checkbox" name="areas" value="Salud"><span>Salud</span></label><label class="chip"><input type="checkbox" name="areas" value="Logística y transporte"><span>Logística y transporte</span></label><label class="chip"><input type="checkbox" name="areas" value="Comunicación y redes"><span>Comunicación y redes</span></label><label class="chip"><input type="checkbox" name="areas" value="Organización de eventos"><span>Organización de eventos</span></label></div>
+          </fieldset>
+          <div class="field">
+            <label for="experiencia">Experiencia previa (opcional)</label>
+            <p class="field__hint">Contanos si ya colaboraste en otras organizaciones o qué habilidades tenés.</p>
+            <textarea class="textarea" id="experiencia" name="experiencia" maxlength="300"></textarea>
+            <p class="counter" id="contador" aria-hidden="true">0 / 300</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <h2 class="step__title">Revisá y confirmá</h2>
+          <p class="step__desc">Chequeá que todo esté bien antes de enviar.</p>
+          <dl class="summary js-only" id="resumen" style="display:block"></dl>
+          <div class="field">
+            <label class="chip" style="display:block">
+              <input type="checkbox" id="acepto" name="acepto" value="si" required data-msg-required="Necesitamos tu autorización para contactarte.">
+              <span style="border-radius:var(--radio-sm);width:100%">Acepto que CoraSol me contacte por email o teléfono para coordinar mi participación. <span class="req" aria-hidden="true">*</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="wizard__actions">
+          <a class="btn btn--ghost" href="#cancelar">Cancelar</a>
+          <div class="wizard__actions-right">
+            <button type="button" class="btn btn--secondary js-only" data-wiz="back">Atrás</button>
+            <button type="button" class="btn btn--primary js-only" data-wiz="next">Siguiente</button>
+            <button type="submit" class="btn btn--sol" data-wiz="submit">Enviar postulación</button>
+          </div>
+        </div>
+        <p id="estado-envio" class="sr-only" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <div class="modal" id="cancelar" role="dialog" aria-modal="true" aria-labelledby="cancelar-titulo">
+    <a class="modal__backdrop" href="#" tabindex="-1" aria-label="Cerrar ventana"></a>
+    <div class="modal__panel">
+      <h2 id="cancelar-titulo">¿Querés cancelar?</h2>
+      <p>Si salís ahora, vas a perder los datos que cargaste.</p>
+      <div class="modal__actions">
+        <a class="btn btn--primary" href="#">Seguir completando</a>
+        <a class="btn btn--danger" href="index.html">Sí, cancelar</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+          <p>Corazón solidario. Conectamos a quienes quieren ayudar con las personas y los barrios que más lo necesitan.</p>
+        </div>
+        <nav aria-label="Secciones">
+          <h2>Explorá</h2>
+          <ul>
+            <li><a href="proyectos.html">Campañas activas</a></li>
+            <li><a href="voluntariado.html">Ser voluntario/a</a></li>
+            <li><a href="donar.html">Donar</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><a href="mailto:hola@corasol.example">hola@corasol.example</a></li>
+            <li>Lun. a vie., 9 a 18 h</li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__legal">© 2026 CoraSol. Proyecto académico: ONG, datos y cifras ficticios.</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

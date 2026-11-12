@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoraSol · Corazón solidario</title>
+  <meta name="description" content="CoraSol es una ONG que conecta voluntarios y donantes con campañas de alimentación, educación, abrigo y salud.">
+  <meta name="theme-color" content="#c2411f">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body data-page="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+      <button class="nav-toggle js-only" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Abrir menú</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
+      <nav id="menu" class="nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="proyectos.html">Campañas</a></li>
+          <li><a href="voluntariado.html">Voluntariado</a></li>
+          <li><a class="btn btn--sol btn--sm" href="donar.html">Donar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow">ONG · Corazón solidario</span>
+          <h1 id="hero-titulo">Cada gesto suma. Sumate a CoraSol.</h1>
+          <p class="lead">Somos una organización que conecta a vecinos y vecinas con campañas reales: comida, abrigo, educación y salud para quienes más lo necesitan.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="proyectos.html">Ver campañas activas</a>
+            <a class="btn btn--secondary" href="voluntariado.html">Quiero ser voluntario/a</a>
+          </div>
+        </div>
+        <img class="hero__art" src="img/hero.svg" alt="Un corazón con un sol en el centro sobre colinas cálidas" width="400" height="360">
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="impacto-titulo">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="impacto-titulo">Lo que logramos juntos</h2>
+          <p>Cifras de este año gracias a donantes y voluntarios.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat__num">1.240</span><span class="stat__label">personas ayudadas</span></div>
+          <div class="stat"><span class="stat__num">86</span><span class="stat__label">voluntarios y voluntarias activos</span></div>
+          <div class="stat"><span class="stat__num">6</span><span class="stat__label">campañas en marcha</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--arena" aria-labelledby="destacadas-titulo">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="destacadas-titulo">Campañas destacadas</h2>
+          <p>Mirá cuánto falta para llegar a cada meta y elegí dónde sumar.</p>
+        </div>
+        <div class="grid-cards">
+          <article class="card campaign" data-causa="alimentacion">
+            <div class="card__media card__media--alimentacion"><img src="img/alimentacion.svg" alt="" width="80" height="80"></div>
+            <div class="card__body">
+              <span class="tag">Alimentación</span>
+              <h3>Una olla para cada barrio</h3>
+              <p>Alimentos no perecederos para cinco comedores comunitarios.</p>
+              <div class="progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de Una olla para cada barrio"><span style="width:72%"></span></div>
+              <p class="progress__meta"><span><strong>720</strong> de 1.000 kg de alimentos</span><strong>72%</strong></p>
+              <div class="card__actions">
+                <a class="btn btn--primary btn--sm" href="donar.html?c=alimentos">Donar</a>
+                <a class="btn btn--secondary btn--sm" href="campana.html?id=alimentos">Ver detalle</a>
+              </div>
+            </div>
+          </article>
+          <article class="card campaign" data-causa="abrigo">
+            <div class="card__media card__media--abrigo"><img src="img/abrigo.svg" alt="" width="80" height="80"></div>
+            <div class="card__body">
+              <span class="tag">Abrigo</span>
+              <h3>Abrigo para el invierno</h3>
+              <p>Mantas, camperas y ropa de abrigo para familias en situación de calle.</p>
+              <div class="progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de Abrigo para el invierno"><span style="width:68%"></span></div>
+              <p class="progress__meta"><span><strong>340</strong> de 500 mantas y abrigos</span><strong>68%</strong></p>
+              <div class="card__actions">
+                <a class="btn btn--primary btn--sm" href="donar.html?c=abrigo">Donar</a>
+                <a class="btn btn--secondary btn--sm" href="campana.html?id=abrigo">Ver detalle</a>
+              </div>
+            </div>
+          </article>
+          <article class="card campaign" data-causa="salud">
+            <div class="card__media card__media--salud"><img src="img/salud.svg" alt="" width="80" height="80"></div>
+            <div class="card__body">
+              <span class="tag">Salud</span>
+              <h3>Agua segura en el barrio</h3>
+              <p>Filtros de agua para familias sin acceso a la red de agua potable.</p>
+              <div class="progress" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de Agua segura en el barrio"><span style="width:45%"></span></div>
+              <p class="progress__meta"><span><strong>45</strong> de 100 filtros de agua</span><strong>45%</strong></p>
+              <div class="card__actions">
+                <a class="btn btn--primary btn--sm" href="donar.html?c=agua">Donar</a>
+                <a class="btn btn--secondary btn--sm" href="campana.html?id=agua">Ver detalle</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p style="margin-top:1.5rem"><a class="btn btn--secondary" href="proyectos.html">Ver todas las campañas</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="como-titulo">
+      <div class="container">
+        <div class="section__head"><h2 id="como-titulo">Cómo participar</h2></div>
+        <div class="how">
+          <div class="how__item"><h3>Elegí una causa</h3><p>Explorá las campañas y encontrá la que más te mueva.</p></div>
+          <div class="how__item"><h3>Sumate o donás</h3><p>Anotate como voluntario/a o coordiná una donación de insumos o dinero.</p></div>
+          <div class="how__item"><h3>Seguí tu impacto</h3><p>Recibís un resumen del impacto estimado y un certificado de agradecimiento.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta-band">
+          <h2>¿Tenés tiempo, insumos o ganas de ayudar?</h2>
+          <p>Hay un lugar para vos en CoraSol. Empezá hoy, en pocos minutos.</p>
+          <div class="cta-band__actions">
+            <a class="btn btn--sol" href="donar.html">Quiero donar</a>
+            <a class="btn btn--secondary" href="voluntariado.html">Quiero ser voluntario/a</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+          <p>Corazón solidario. Conectamos a quienes quieren ayudar con las personas y los barrios que más lo necesitan.</p>
+        </div>
+        <nav aria-label="Secciones">
+          <h2>Explorá</h2>
+          <ul>
+            <li><a href="proyectos.html">Campañas activas</a></li>
+            <li><a href="voluntariado.html">Ser voluntario/a</a></li>
+            <li><a href="donar.html">Donar</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><a href="mailto:hola@corasol.example">hola@corasol.example</a></li>
+            <li>Lun. a vie., 9 a 18 h</li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__legal">© 2026 CoraSol. Proyecto académico: ONG, datos y cifras ficticios.</p>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
