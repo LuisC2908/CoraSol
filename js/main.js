@@ -9,7 +9,8 @@
 
   document.documentElement.classList.add("js");
 
-  var CAMPANAS = window.CORASOL_CAMPANAS || [];
+  /* Los datos se cargan desde data/campanas.json con fetch (ver cargarDatos). */
+  var CAMPANAS = [];
   var pagina = document.body.getAttribute("data-page");
 
   /* ---------- Utilidades ---------- */
@@ -75,6 +76,75 @@
   }
 
   /* ---------- Listado de campañas: búsqueda + filtros ---------- */
+  /* ---------- Carga de datos (JSON) ---------- */
+  var RUTA_DATOS = "data/campanas.json";
+
+  function cargarDatos() {
+    return fetch(RUTA_DATOS, { headers: { Accept: "application/json" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (json) {
+        var lista = Array.isArray(json) ? json : json && json.campanas;
+        if (!Array.isArray(lista) || !lista.length) throw new Error("JSON sin campañas");
+        CAMPANAS = lista;
+        return lista;
+      });
+  }
+
+  function avisoDatos() {
+    var main = $("main");
+    if (!main || $("#aviso-datos")) return;
+    var d = document.createElement("div");
+    d.id = "aviso-datos";
+    d.className = "container";
+    d.style.paddingTop = "1rem";
+    d.innerHTML =
+      '<div class="alert alert--error" role="alert"><p>No pudimos cargar los datos de las campañas. ' +
+      'Revisá tu conexión y <a href="' + esc(location.pathname.split("/").pop() || "index.html") + location.search + '">volvé a intentar</a>.</p></div>';
+    main.insertBefore(d, main.firstChild);
+  }
+
+  /* ---------- Tarjetas de campaña (render desde el JSON) ---------- */
+  function tarjetaHTML(c, h) {
+    var pct = Math.min(100, Math.round((c.actual / c.meta) * 100));
+    var titulo = h === 2 ? '<h2 class="h3">' + esc(c.nombre) + "</h2>" : "<h3>" + esc(c.nombre) + "</h3>";
+    return (
+      '<article class="card campaign" data-causa="' + esc(c.causa) + '">' +
+      '<div class="card__media card__media--' + esc(c.causa) + '"><img src="img/' + esc(c.causa) + '.svg" alt="" width="80" height="80"></div>' +
+      '<div class="card__body"><span class="tag">' + esc(c.causaLabel) + "</span>" + titulo +
+      "<p>" + esc(c.resumen) + "</p>" +
+      '<div class="progress" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de ' + esc(c.nombre) + '"><span style="width:' + pct + '%"></span></div>' +
+      '<p class="progress__meta"><span><strong>' + num(c.actual) + "</strong> de " + num(c.meta) + " " + esc(c.unidad) + "</span><strong>" + pct + "%</strong></p>" +
+      '<div class="card__actions">' +
+      '<a class="btn btn--primary btn--sm" href="donar.html?c=' + esc(c.id) + '">Donar</a>' +
+      '<a class="btn btn--secondary btn--sm" href="campana.html?id=' + esc(c.id) + '">Ver detalle</a>' +
+      "</div></div></article>"
+    );
+  }
+
+  /* Contenedores marcados con data-campanas="todas" | "destacadas" */
+  function renderTarjetas() {
+    $$("[data-campanas]").forEach(function (cont) {
+      var modo = cont.getAttribute("data-campanas");
+      var h = Number(cont.getAttribute("data-h")) || 3;
+      var lista = CAMPANAS.filter(function (c) { return modo !== "destacadas" || c.destacada; });
+      if (!lista.length) return;
+      cont.innerHTML = lista.map(function (c) { return tarjetaHTML(c, h); }).join("");
+    });
+  }
+
+  /* El selector de campañas del formulario de donación también sale del JSON */
+  function poblarSelectorCampanas() {
+    var sel = $("#campana");
+    if (!sel || !CAMPANAS.length) return;
+    var primera = sel.options.length ? sel.options[0].outerHTML : '<option value="">Elegí una campaña</option>';
+    sel.innerHTML = primera + CAMPANAS.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.nombre) + "</option>";
+    }).join("");
+  }
+
   function iniciarFiltros() {
     var botones = $$(".filter-btn");
     var tarjetas = $$(".campaign");
@@ -119,7 +189,7 @@
     aplicar();
   }
 
-  /* ---------- Detalle de campaña (render desde data.js) ---------- */
+  /* ---------- Detalle de campaña (render desde el JSON) ---------- */
   function progresoHTML(c) {
     var pct = Math.min(100, Math.round((c.actual / c.meta) * 100));
     return (
@@ -299,16 +369,27 @@
     atras.addEventListener("click", function () { mostrar(actual - 1, true); });
 
     // Validación en vivo: al salir de un campo y al corregir uno marcado
+    // Cuando ya no queda ningún campo con error, el aviso general del paso se oculta solo
+    function actualizarAviso(el) {
+      var paso = el.closest && el.closest(".step");
+      var aviso = paso && $(".step__alert", paso);
+      if (!aviso || aviso.hidden) return;
+      var pendientes = $$('[aria-invalid="true"]:not(.dd__btn)', paso).length + $$(".field__error", paso).filter(function (m) { return !m.hidden; }).length;
+      if (!pendientes) aviso.hidden = true;
+    }
     form.addEventListener("focusout", function (e) {
       var el = e.target;
       if (el.matches && el.matches("input,select,textarea") && !el.closest(".group") && el.type !== "button" && el.value !== "") validarCampo(el);
+      actualizarAviso(el);
     });
     form.addEventListener("input", function (e) {
       if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true") validarCampo(e.target);
+      actualizarAviso(e.target);
     });
     form.addEventListener("change", function (e) {
       var g = e.target.closest && e.target.closest(".group");
       if (g) { var er = $(".field__error", g); if (er && !er.hidden) validarGrupo(g); }
+      actualizarAviso(e.target);
     });
 
     mostrar(0, false);
@@ -529,7 +610,7 @@
         '<p class="lead">Tu aporte a <strong>' + esc(c.nombre) + "</strong> ya está en camino.</p>" +
         '<div class="impact-box" role="status"><p>Impacto estimado: <strong>' + im.personas + " " + esc(im.etiqueta) + "</strong> gracias a tu aporte de " + esc(aporte) + ".</p></div>" +
         '<section class="certificate" aria-label="Certificado de agradecimiento">' +
-        '<img src="img/logo.svg" alt="" width="56" height="56">' +
+        '<img src="img/logo.svg" alt="" width="62" height="56">' +
         '<p class="certificate__kicker">CoraSol · Corazón solidario</p>' +
         "<h2>Certificado de agradecimiento</h2>" +
         "<p>Agradecemos de corazón a</p>" +
@@ -555,12 +636,207 @@
       '<a class="btn btn--ghost" href="index.html">Volver al inicio</a></div></div>';
   }
 
+  /* ---------- Desplegables propios ----------
+     La lista nativa de un <select> no admite bordes redondeados, así que con JS
+     se reemplaza por un desplegable accesible (patrón "select-only combobox").
+     El <select> original queda oculto y es la fuente de verdad: el formulario,
+     la validación y el cálculo de impacto siguen funcionando igual. */
+  function iniciarSelects() {
+    var uid = 0;
+    $$("select.select").forEach(function (sel) {
+      if (sel.closest(".dd")) return;
+      var id = "dd" + (++uid);
+      var wrap = document.createElement("div");
+      wrap.className = "dd";
+      sel.parentNode.insertBefore(wrap, sel);
+      wrap.appendChild(sel);
+      sel.classList.add("dd__native");
+      sel.tabIndex = -1;
+      sel.setAttribute("aria-hidden", "true");
+
+      var etiqueta = sel.id ? $('label[for="' + sel.id + '"]') : null;
+      if (etiqueta && !etiqueta.id) etiqueta.id = id + "-etiqueta";
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "input dd__btn";
+      btn.id = id + "-btn";
+      btn.setAttribute("role", "combobox");
+      btn.setAttribute("aria-haspopup", "listbox");
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", id + "-lista");
+      if (etiqueta) btn.setAttribute("aria-labelledby", etiqueta.id + " " + btn.id);
+      var valor = document.createElement("span");
+      valor.className = "dd__valor";
+      btn.appendChild(valor);
+
+      var lista = document.createElement("ul");
+      lista.className = "dd__list";
+      lista.id = id + "-lista";
+      lista.hidden = true;
+      lista.setAttribute("role", "listbox");
+      if (etiqueta) lista.setAttribute("aria-labelledby", etiqueta.id);
+      var opts = $$("option", sel).map(function (o, i) {
+        var li = document.createElement("li");
+        li.className = "dd__opt" + (o.value === "" ? " dd__opt--vacio" : "");
+        li.id = id + "-o" + i;
+        li.setAttribute("role", "option");
+        li.textContent = o.textContent.trim();
+        if (o.disabled) li.setAttribute("aria-disabled", "true");
+        lista.appendChild(li);
+        return li;
+      });
+      wrap.appendChild(btn);
+      wrap.appendChild(lista);
+
+      var activo = -1, tecleado = "", temporizador;
+
+      function pintar() {
+        var o = sel.options[sel.selectedIndex];
+        valor.textContent = o ? o.textContent.trim() : "";
+        btn.classList.toggle("dd__btn--vacio", !o || o.value === "");
+        opts.forEach(function (li, i) { li.setAttribute("aria-selected", i === sel.selectedIndex ? "true" : "false"); });
+      }
+      function abierto() { return !lista.hidden; }
+      function marcarActivo(i, desplazar) {
+        activo = i;
+        opts.forEach(function (li, k) { li.classList.toggle("is-activa", k === i); });
+        if (i >= 0) {
+          btn.setAttribute("aria-activedescendant", opts[i].id);
+          if (desplazar !== false) opts[i].scrollIntoView({ block: "nearest" });
+        } else btn.removeAttribute("aria-activedescendant");
+      }
+      function abrir() {
+        if (btn.disabled || abierto()) return;
+        lista.hidden = false;
+        wrap.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+        // Si abajo no entra y arriba hay más lugar, se despliega hacia arriba
+        wrap.classList.remove("dd--arriba");
+        var r = btn.getBoundingClientRect();
+        var abajo = window.innerHeight - r.bottom, alto = Math.min(lista.scrollHeight, 336) + 12;
+        if (abajo < alto && r.top > abajo) wrap.classList.add("dd--arriba");
+        marcarActivo(Math.max(sel.selectedIndex, 0));
+      }
+      function cerrar() {
+        if (!abierto()) return;
+        lista.hidden = true;
+        wrap.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+        marcarActivo(-1);
+      }
+      function elegir(i) {
+        if (i < 0 || sel.options[i].disabled) return;
+        var cambio = sel.selectedIndex !== i;
+        sel.selectedIndex = i;
+        pintar();
+        if (cambio) {
+          sel.dispatchEvent(new Event("input", { bubbles: true }));
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }
+      function buscarPorLetra(tecla) {
+        tecleado += tecla.toLowerCase();
+        clearTimeout(temporizador);
+        temporizador = setTimeout(function () { tecleado = ""; }, 600);
+        for (var i = 0; i < opts.length; i++) {
+          if (opts[i].textContent.toLowerCase().indexOf(tecleado) === 0) return i;
+        }
+        return -1;
+      }
+
+      btn.addEventListener("click", function () { if (abierto()) cerrar(); else abrir(); });
+      btn.addEventListener("keydown", function (e) {
+        var k = e.key, n = opts.length;
+        if (!abierto()) {
+          if (k === "ArrowDown" || k === "ArrowUp" || k === "Enter" || k === " ") { e.preventDefault(); abrir(); }
+          else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { var j = buscarPorLetra(k); if (j >= 0) elegir(j); }
+          return;
+        }
+        if (k === "ArrowDown") { e.preventDefault(); marcarActivo(Math.min(n - 1, activo + 1)); }
+        else if (k === "ArrowUp") { e.preventDefault(); marcarActivo(Math.max(0, activo - 1)); }
+        else if (k === "Home") { e.preventDefault(); marcarActivo(0); }
+        else if (k === "End") { e.preventDefault(); marcarActivo(n - 1); }
+        else if (k === "PageDown") { e.preventDefault(); marcarActivo(Math.min(n - 1, activo + 5)); }
+        else if (k === "PageUp") { e.preventDefault(); marcarActivo(Math.max(0, activo - 5)); }
+        else if (k === "Enter" || k === " ") { e.preventDefault(); elegir(activo); cerrar(); }
+        else if (k === "Escape") { e.preventDefault(); e.stopPropagation(); cerrar(); }
+        else if (k === "Tab") cerrar();
+        else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { var m = buscarPorLetra(k); if (m >= 0) marcarActivo(m); }
+      });
+      btn.addEventListener("blur", function () {
+        cerrar();
+        if (sel.value !== "" && !sel.disabled) validarCampo(sel);
+      });
+      lista.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      lista.addEventListener("pointermove", function (e) {
+        var li = e.target.closest(".dd__opt");
+        if (li) { var i = opts.indexOf(li); if (i !== activo) marcarActivo(i, false); }
+      });
+      lista.addEventListener("click", function (e) {
+        var li = e.target.closest(".dd__opt");
+        if (!li) return;
+        elegir(opts.indexOf(li));
+        cerrar();
+        btn.focus();
+      });
+      document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) cerrar(); });
+
+      // El <select> oculto reenvía el foco (etiqueta, validación) y se mantiene sincronizado
+      sel.addEventListener("focus", function () { btn.focus(); });
+      sel.addEventListener("change", pintar);
+      if (sel.form) sel.form.addEventListener("reset", function () { setTimeout(pintar, 0); });
+      function espejo() {
+        btn.disabled = sel.disabled;
+        if (sel.disabled) cerrar();
+        ["aria-invalid", "aria-describedby"].forEach(function (a) {
+          if (sel.hasAttribute(a)) btn.setAttribute(a, sel.getAttribute(a)); else btn.removeAttribute(a);
+        });
+        if (sel.required) btn.setAttribute("aria-required", "true"); else btn.removeAttribute("aria-required");
+      }
+      new MutationObserver(espejo).observe(sel, { attributes: true, attributeFilter: ["disabled", "required", "aria-invalid", "aria-describedby"] });
+      pintar();
+      espejo();
+    });
+  }
+
   /* ---------- Arranque ---------- */
-  iniciarMenu();
-  iniciarModal();
-  if (pagina === "proyectos") iniciarFiltros();
-  if (pagina === "campana") iniciarDetalle();
-  if (pagina === "voluntariado") iniciarVoluntariado();
-  if (pagina === "donar") iniciarDonacion();
-  if (pagina === "gracias") iniciarGracias();
+  var necesitaDatos = { index: 1, proyectos: 1, campana: 1, donar: 1, gracias: 1 };
+
+  function arrancar(sinDatos) {
+    iniciarMenu();
+    iniciarModal();
+    if (pagina === "proyectos") iniciarFiltros();
+    if (pagina === "campana" && !sinDatos) iniciarDetalle();
+    if (pagina === "voluntariado") iniciarVoluntariado();
+    if (pagina === "donar") iniciarDonacion();
+    if (pagina === "gracias" && !sinDatos) iniciarGracias();
+    iniciarSelects();
+  }
+
+  if (!necesitaDatos[pagina]) {
+    arrancar();
+  } else {
+    var estado = $("#detalle") || $("#gracias");
+    if (estado) {
+      estado.setAttribute("aria-busy", "true");
+      estado.innerHTML = '<p class="loading" role="status">Cargando…</p>';
+    }
+    cargarDatos().then(function () {
+      if (estado) estado.removeAttribute("aria-busy");
+      renderTarjetas();
+      poblarSelectorCampanas();
+      arrancar();
+    }).catch(function () {
+      if (estado) {
+        estado.removeAttribute("aria-busy");
+        estado.innerHTML = '<div class="empty-state"><h1 class="h3">No pudimos cargar los datos</h1>' +
+          "<p>Revisá tu conexión e intentá de nuevo.</p>" +
+          '<a class="btn btn--primary" href="' + esc(location.pathname.split("/").pop() || "index.html") + esc(location.search) + '">Reintentar</a></div>';
+      } else {
+        avisoDatos();
+      }
+      arrancar(true);
+    });
+  }
 })();

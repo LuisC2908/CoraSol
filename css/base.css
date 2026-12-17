@@ -82,7 +82,8 @@ h4 {
 
 h1 { font-size: clamp(2rem, 7vw, 3.25rem); }
 h2 { font-size: clamp(1.5rem, 4.5vw, 2.25rem); }
-h3 { font-size: 1.25rem; }
+h3,
+.h3 { font-size: 1.25rem; }
 
 p { margin: 0 0 1em; }
 

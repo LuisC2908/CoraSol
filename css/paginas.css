@@ -224,7 +224,7 @@ html:not(.js) .step { padding-bottom: 1.5rem; border-bottom: 2px dashed var(--ar
   border: 4px double var(--sol-oscuro);
   border-radius: var(--radio);
 }
-.certificate img { width: 3.5rem; height: 3.5rem; margin: 0 auto 0.5rem; }
+.certificate img { width: auto; height: 3.5rem; margin: 0 auto 0.5rem; }
 .certificate__kicker {
   margin: 0;
   font-size: 0.85rem;
