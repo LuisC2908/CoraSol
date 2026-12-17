@@ -4,9 +4,9 @@ Plataforma web para una ONG ficticia que difunde campañas comunitarias, registr
 
 **Materia:** Interfaz del Usuario · **Instancia:** Segundo Parcial Práctico · **Caso asignado:** 10 – Sistema de Gestión de Voluntariado y Donaciones ONG
 
-- **Prototipo en Figma (mobile):** https://www.figma.com/design/H0VMMIjyphh17SU7xxosXm/CoraSol?node-id=0-1&t=wo6t5xhWEpkNOP4O-1
-- **Sitio publicado:** https://luisc2908.github.io/CoraSol/
-- **Autor:** Arce Luis Carlos
+- **Prototipo en Figma (mobile):** `PEGAR AQUÍ EL LINK DE FIGMA`
+- **Sitio publicado:** `PEGAR AQUÍ EL LINK DE GITHUB PAGES`
+- **Autor/a:** `TU NOMBRE`
 
 ---
 
@@ -15,7 +15,7 @@ Plataforma web para una ONG ficticia que difunde campañas comunitarias, registr
 | Elemento | Decisión |
 |---|---|
 | Nombre | **CoraSol** (de *corazón solidario*) |
-| Logo | Corazón coral con un sol en el centro: afecto y calidez |
+| Logo | Corazón terracota con un sol calado en el centro y rayos a su alrededor, acompañado del logotipo «CoraSol» en tipografía serif suave: afecto y calidez. Versiones: horizontal (encabezado), vertical, símbolo (favicon y certificado) y variante clara para fondos oscuros (pie de página) |
 | Colores | Coral `#C2411F` (acción principal), sol `#F4A93B` (donar), crema `#FFF7EC` (fondo), cacao `#3A2A22` (texto), salvia `#4F7D5A` (éxito) |
 | Tipografías | *Fraunces* (títulos, cercana y humana) y *Nunito* (texto, muy legible) |
 | Estética | Paleta cálida, esquinas redondeadas, ilustraciones simples en SVG |
@@ -53,10 +53,11 @@ corasol/
 │   ├── base.css         Variables, reset, tipografía, utilidades
 │   ├── componentes.css  Botones, tarjetas, formularios, modal, avisos
 │   └── paginas.css      Layouts por pantalla y responsive
+├── data/
+│   └── campanas.json    Datos de las campañas (ficticios), cargados con fetch
 ├── js/
-│   ├── data.js          Datos de las campañas (ficticios)
 │   └── main.js          Mejoras con JavaScript
-├── img/                 Logo e ilustraciones SVG
+├── img/                 Logo (horizontal, vertical, símbolo, claro, favicon) e ilustraciones SVG
 └── docs/guia-figma.md   Guía de componentes y pantallas del prototipo
 ```
 
@@ -70,9 +71,10 @@ El foco está en HTML y CSS. JavaScript solo se usa como **mejora progresiva** y
 
 - Menú desplegable en celular.
 - Búsqueda y filtros por causa en el listado.
-- Armado de la página de detalle desde `data.js`.
+- Carga de las campañas desde `data/campanas.json` con `fetch`: tarjetas de inicio y de campañas, página de detalle, selector y cálculo de impacto en donar, y certificado. Si la carga falla, se muestra un mensaje con opción de reintentar.
 - Formularios por pasos con validación en vivo y mensajes de error.
 - Cálculo del impacto estimado y resumen antes de confirmar.
+- Desplegables propios con bordes redondeados (la lista nativa del navegador no se puede redondear). Se manejan con teclado (flechas, Enter, Esc, letras) y con lector de pantalla; sin JS se usa el `<select>` nativo.
 - Mensaje de agradecimiento y certificado personalizados.
 
 El modal de cancelación usa solo CSS (`:target`).
@@ -128,7 +130,7 @@ Enlace «Saltar al contenido», foco visible, `aria-live` en resultados y mensaj
 
 ## 5. Cómo correr el proyecto
 
-No necesita instalación. Abrir `index.html` en el navegador, o publicarlo en GitHub Pages:
+Como los datos se leen con `fetch`, hay que verlo desde un servidor (no abriendo el archivo con doble clic): en GitHub Pages, o en local con `python -m http.server` y entrando a `http://localhost:8000`. Para publicarlo en GitHub Pages:
 
 1. Subir la carpeta a un repositorio.
 2. En **Settings → Pages**, elegir la rama `main` y la carpeta `/ (root)`.

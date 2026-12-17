@@ -6,7 +6,7 @@
   <title>CoraSol · Corazón solidario</title>
   <meta name="description" content="CoraSol es una ONG que conecta voluntarios y donantes con campañas de alimentación, educación, abrigo y salud.">
   <meta name="theme-color" content="#c2411f">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+      <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo-horizontal.svg" alt="CoraSol" width="130" height="40"></a>
       <button class="nav-toggle js-only" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Abrir menú</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
       <nav id="menu" class="nav" aria-label="Principal">
         <ul>
@@ -43,7 +43,7 @@
             <a class="btn btn--secondary" href="voluntariado.html">Quiero ser voluntario/a</a>
           </div>
         </div>
-        <img class="hero__art" src="img/hero.svg" alt="Un corazón con un sol en el centro sobre colinas cálidas" width="400" height="360">
+        <img class="hero__art" src="img/hero.svg" alt="Logo de CoraSol: un corazón con un sol en el centro, sobre colinas cálidas" width="400" height="360">
       </div>
     </section>
 
@@ -67,7 +67,7 @@
           <h2 id="destacadas-titulo">Campañas destacadas</h2>
           <p>Mirá cuánto falta para llegar a cada meta y elegí dónde sumar.</p>
         </div>
-        <div class="grid-cards">
+        <div class="grid-cards" data-campanas="destacadas" data-h="3">
           <article class="card campaign" data-causa="alimentacion">
             <div class="card__media card__media--alimentacion"><img src="img/alimentacion.svg" alt="" width="80" height="80"></div>
             <div class="card__body">
@@ -144,7 +144,7 @@
     <div class="container">
       <div class="site-footer__grid">
         <div>
-          <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+          <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo-horizontal-claro.svg" alt="CoraSol" width="130" height="40"></a>
           <p>Corazón solidario. Conectamos a quienes quieren ayudar con las personas y los barrios que más lo necesitan.</p>
         </div>
         <nav aria-label="Secciones">
@@ -166,7 +166,6 @@
       <p class="site-footer__legal">© 2026 CoraSol. Proyecto académico: ONG, datos y cifras ficticios.</p>
     </div>
   </footer>
-  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

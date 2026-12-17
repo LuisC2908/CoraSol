@@ -6,7 +6,7 @@
   <title>Campañas activas · CoraSol</title>
   <meta name="description" content="Explorá las campañas activas de CoraSol y mirá el progreso hacia cada meta.">
   <meta name="theme-color" content="#c2411f">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+      <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo-horizontal.svg" alt="CoraSol" width="130" height="40"></a>
       <button class="nav-toggle js-only" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Abrir menú</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
       <nav id="menu" class="nav" aria-label="Principal">
         <ul>
@@ -55,12 +55,12 @@
         <p class="filters__result" id="resultado" role="status" aria-live="polite"></p>
       </div>
 
-      <div class="grid-cards" style="padding-bottom:3rem">
+      <div class="grid-cards" style="padding-bottom:3rem" data-campanas="todas" data-h="2">
           <article class="card campaign" data-causa="alimentacion">
             <div class="card__media card__media--alimentacion"><img src="img/alimentacion.svg" alt="" width="80" height="80"></div>
             <div class="card__body">
               <span class="tag">Alimentación</span>
-              <h3>Una olla para cada barrio</h3>
+              <h2 class="h3">Una olla para cada barrio</h2>
               <p>Alimentos no perecederos para cinco comedores comunitarios.</p>
               <div class="progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de Una olla para cada barrio"><span style="width:72%"></span></div>
               <p class="progress__meta"><span><strong>720</strong> de 1.000 kg de alimentos</span><strong>72%</strong></p>
@@ -74,7 +74,7 @@
             <div class="card__media card__media--abrigo"><img src="img/abrigo.svg" alt="" width="80" height="80"></div>
             <div class="card__body">
               <span class="tag">Abrigo</span>
-              <h3>Abrigo para el invierno</h3>
+              <h2 class="h3">Abrigo para el invierno</h2>
               <p>Mantas, camperas y ropa de abrigo para familias en situación de calle.</p>
               <div class="progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de Abrigo para el invierno"><span style="width:68%"></span></div>
               <p class="progress__meta"><span><strong>340</strong> de 500 mantas y abrigos</span><strong>68%</strong></p>
@@ -88,7 +88,7 @@
             <div class="card__media card__media--educacion"><img src="img/educacion.svg" alt="" width="80" height="80"></div>
             <div class="card__body">
               <span class="tag">Educación</span>
-              <h3>Mochilas para volver a clases</h3>
+              <h2 class="h3">Mochilas para volver a clases</h2>
               <p>Kits escolares completos para chicos y chicas de primaria.</p>
               <div class="progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de Mochilas para volver a clases"><span style="width:60%"></span></div>
               <p class="progress__meta"><span><strong>180</strong> de 300 kits escolares</span><strong>60%</strong></p>
@@ -102,7 +102,7 @@
             <div class="card__media card__media--educacion"><img src="img/educacion.svg" alt="" width="80" height="80"></div>
             <div class="card__body">
               <span class="tag">Educación</span>
-              <h3>Biblioteca vecinal</h3>
+              <h2 class="h3">Biblioteca vecinal</h2>
               <p>Libros infantiles y juveniles para abrir una biblioteca comunitaria.</p>
               <div class="progress" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de Biblioteca vecinal"><span style="width:65%"></span></div>
               <p class="progress__meta"><span><strong>260</strong> de 400 libros</span><strong>65%</strong></p>
@@ -116,7 +116,7 @@
             <div class="card__media card__media--salud"><img src="img/salud.svg" alt="" width="80" height="80"></div>
             <div class="card__body">
               <span class="tag">Salud</span>
-              <h3>Agua segura en el barrio</h3>
+              <h2 class="h3">Agua segura en el barrio</h2>
               <p>Filtros de agua para familias sin acceso a la red de agua potable.</p>
               <div class="progress" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de Agua segura en el barrio"><span style="width:45%"></span></div>
               <p class="progress__meta"><span><strong>45</strong> de 100 filtros de agua</span><strong>45%</strong></p>
@@ -130,7 +130,7 @@
             <div class="card__media card__media--salud"><img src="img/salud.svg" alt="" width="80" height="80"></div>
             <div class="card__body">
               <span class="tag">Salud</span>
-              <h3>Kits de higiene</h3>
+              <h2 class="h3">Kits de higiene</h2>
               <p>Jabón, pasta dental y artículos de higiene para familias de la zona.</p>
               <div class="progress" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de Kits de higiene"><span style="width:38%"></span></div>
               <p class="progress__meta"><span><strong>95</strong> de 250 kits de higiene</span><strong>38%</strong></p>
@@ -154,7 +154,7 @@
     <div class="container">
       <div class="site-footer__grid">
         <div>
-          <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+          <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo-horizontal-claro.svg" alt="CoraSol" width="130" height="40"></a>
           <p>Corazón solidario. Conectamos a quienes quieren ayudar con las personas y los barrios que más lo necesitan.</p>
         </div>
         <nav aria-label="Secciones">
@@ -176,7 +176,6 @@
       <p class="site-footer__legal">© 2026 CoraSol. Proyecto académico: ONG, datos y cifras ficticios.</p>
     </div>
   </footer>
-  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

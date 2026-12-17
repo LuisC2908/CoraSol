@@ -6,7 +6,7 @@
   <title>Donar · CoraSol</title>
   <meta name="description" content="Coordiná una donación de insumos o dinero y conocé el impacto estimado de tu aporte.">
   <meta name="theme-color" content="#c2411f">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+      <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo-horizontal.svg" alt="CoraSol" width="130" height="40"></a>
       <button class="nav-toggle js-only" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Abrir menú</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
       <nav id="menu" class="nav" aria-label="Principal">
         <ul>
@@ -147,9 +147,10 @@
           <dl class="summary js-only" id="resumen" style="display:block"></dl>
           <div class="impact-box js-only" style="display:block;margin-bottom:1.25rem"><p><strong>Impacto estimado</strong></p><p id="impacto-final"></p></div>
           <div class="field">
-            <label class="chip" style="display:block">
+            <label class="check">
               <input type="checkbox" id="acepto" name="acepto" value="si" required data-msg-required="Confirmá que los datos son correctos para continuar.">
-              <span style="border-radius:var(--radio-sm);width:100%">Confirmo que los datos son correctos y acepto que CoraSol me contacte para coordinar mi aporte. <span class="req" aria-hidden="true">*</span></span>
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text">Confirmo que los datos son correctos y acepto que CoraSol me contacte para coordinar mi aporte. <span class="req" aria-hidden="true">*</span></span>
             </label>
           </div>
         </div>
@@ -183,7 +184,7 @@
     <div class="container">
       <div class="site-footer__grid">
         <div>
-          <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36"><span>CoraSol</span></a>
+          <a class="brand" href="index.html" aria-label="CoraSol, ir al inicio"><img src="img/logo-horizontal-claro.svg" alt="CoraSol" width="130" height="40"></a>
           <p>Corazón solidario. Conectamos a quienes quieren ayudar con las personas y los barrios que más lo necesitan.</p>
         </div>
         <nav aria-label="Secciones">
@@ -205,7 +206,6 @@
       <p class="site-footer__legal">© 2026 CoraSol. Proyecto académico: ONG, datos y cifras ficticios.</p>
     </div>
   </footer>
-  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
